@@ -1,0 +1,108 @@
+<% layout("/layouts/boilerplate") %>
+
+<!-- Breadcrumb -->
+<nav aria-label="breadcrumb" class="breadcrumb-nav">
+    <div class="container">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/">Home</a></li>
+            <li class="breadcrumb-item"><a href="/listings">All Listings</a></li>
+            <li class="breadcrumb-item"><a href="/listings/<%= review.listing._id %>"><%= review.listing.title %></a></li>
+            <li class="breadcrumb-item active" aria-current="page">Edit Review</li>
+        </ol>
+    </div>
+</nav>
+
+<!-- Edit Review Section -->
+<section class="edit-review-section">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="form-container">
+                    <div class="form-header">
+                        <h2><i class="fas fa-edit"></i> Edit Your Review</h2>
+                        <p>Update your review for <%= review.listing.title %></p>
+                    </div>
+
+                    <!-- Property Preview -->
+                    <div class="property-preview">
+                        <div class="row">
+                            <div class="col-md-3">
+                                <img src="<%= review.listing.image.url %>" alt="<%= review.listing.title %>" class="img-fluid rounded">
+                            </div>
+                            <div class="col-md-9">
+                                <h4><%= review.listing.title %></h4>
+                                <p><i class="fas fa-map-marker-alt"></i> <%= review.listing.location %>, <%= review.listing.country %></p>
+                                <p><i class="fas fa-dollar-sign"></i> ₹<%= review.listing.price.toLocaleString("en-IN") %>/night</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <form method="POST" action="/reviews/<%= review._id %>?_method=PUT" novalidate class="needs-validation review-form">
+                        <div class="form-section">
+                            <h4><i class="fas fa-star"></i> Your Rating</h4>
+                            <div class="rating-input">
+                                <div class="star-rating">
+                                    <input type="radio" id="star5" name="review[rating]" value="5" <%= review.rating === 5 ? 'checked' : '' %> required>
+                                    <label for="star5" class="star"><i class="fas fa-star"></i></label>
+                                    <input type="radio" id="star4" name="review[rating]" value="4" <%= review.rating === 4 ? 'checked' : '' %>>
+                                    <label for="star4" class="star"><i class="fas fa-star"></i></label>
+                                    <input type="radio" id="star3" name="review[rating]" value="3" <%= review.rating === 3 ? 'checked' : '' %>>
+                                    <label for="star3" class="star"><i class="fas fa-star"></i></label>
+                                    <input type="radio" id="star2" name="review[rating]" value="2" <%= review.rating === 2 ? 'checked' : '' %>>
+                                    <label for="star2" class="star"><i class="fas fa-star"></i></label>
+                                    <input type="radio" id="star1" name="review[rating]" value="1" <%= review.rating === 1 ? 'checked' : '' %>>
+                                    <label for="star1" class="star"><i class="fas fa-star"></i></label>
+                                </div>
+                                <div class="rating-text">Current rating: <%= review.rating %> star<%= review.rating > 1 ? 's' : '' %></div>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h4><i class="fas fa-comment"></i> Your Review</h4>
+                            <div class="mb-3">
+                                <label for="comment" class="form-label">Tell us about your experience *</label>
+                                <textarea id="comment" name="review[comment]" class="form-control" rows="6" 
+                                    placeholder="Share details about your stay, what you liked, what could be improved, and any tips for future guests..." 
+                                    required maxlength="1000"><%= review.comment %></textarea>
+                                <div class="form-text">
+                                    <span id="char-count"><%= review.comment.length %></span>/1000 characters
+                                </div>
+                                <div class="valid-feedback">Great review!</div>
+                                <div class="invalid-feedback">Please share your experience (minimum 10 characters).</div>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h4><i class="fas fa-user"></i> Your Information</h4>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="author" class="form-label">Your Name *</label>
+                                    <input type="text" id="author" name="review[author]" class="form-control" 
+                                        value="<%= review.author %>" required maxlength="100">
+                                    <div class="valid-feedback">Perfect!</div>
+                                    <div class="invalid-feedback">Please enter your name.</div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="email" class="form-label">Email Address *</label>
+                                    <input type="email" id="email" name="review[email]" class="form-control" 
+                                        value="<%= review.email %>" required>
+                                    <div class="valid-feedback">Email looks good!</div>
+                                    <div class="invalid-feedback">Please enter a valid email address.</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-warning btn-lg">
+                                <i class="fas fa-save"></i> Update Review
+                            </button>
+                            <a href="/listings/<%= review.listing._id %>" class="btn btn-outline-secondary btn-lg">
+                                <i class="fas fa-times"></i> Cancel
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

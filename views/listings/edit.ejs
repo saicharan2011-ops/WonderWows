@@ -1,0 +1,144 @@
+<% layout("/layouts/boilerplate") %>
+
+<!-- Breadcrumb -->
+<nav aria-label="breadcrumb" class="breadcrumb-nav">
+    <div class="container">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/">Home</a></li>
+            <li class="breadcrumb-item"><a href="/listings">All Listings</a></li>
+            <li class="breadcrumb-item"><a href="/listings/<%= listing._id %>"><%= listing.title %></a></li>
+            <li class="breadcrumb-item active" aria-current="page">Edit Listing</li>
+        </ol>
+    </div>
+</nav>
+
+<!-- Edit Listing Section -->
+<section class="edit-listing-section">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="form-container">
+                    <div class="form-header">
+                        <h2><i class="fas fa-edit"></i> Edit Listing</h2>
+                        <p>Update your property information</p>
+                    </div>
+
+                    <form method="POST" action="/listings/<%= listing._id %>?_method=PUT" novalidate class="needs-validation listing-form">
+                        <div class="form-section">
+                            <h4><i class="fas fa-info-circle"></i> Basic Information</h4>
+                            <div class="row">
+                                <div class="col-md-12 mb-3">
+                                    <label for="title" class="form-label">Property Title *</label>
+                                    <input type="text" name="listing[title]" value="<%= listing.title %>" class="form-control" required>
+                                    <div class="valid-feedback">Perfect title!</div>
+                                    <div class="invalid-feedback">Please provide an attractive title for your property.</div>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="description" class="form-label">Description *</label>
+                                <textarea name="listing[description]" class="form-control" rows="4" required><%= listing.description %></textarea>
+                                <div class="valid-feedback">Great description!</div>
+                                <div class="invalid-feedback">Please provide a detailed description of your property.</div>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h4><i class="fas fa-image"></i> Property Images</h4>
+                            <div class="mb-3">
+                                <label for="image" class="form-label">Image URL</label>
+                                <input type="url" name="listing[image][url]" value="<%= listing.image.url %>" class="form-control">
+                                <div class="form-text">Add a high-quality image URL to showcase your property.</div>
+                                <div class="valid-feedback">Image URL looks good!</div>
+                                <div class="invalid-feedback">Please enter a valid image URL.</div>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h4><i class="fas fa-dollar-sign"></i> Pricing & Location</h4>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="price" class="form-label">Price per Night (₹) *</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text">₹</span>
+                                        <input type="number" name="listing[price]" value="<%= listing.price %>" class="form-control" min="0" step="1" required>
+                                    </div>
+                                    <div class="valid-feedback">Good pricing!</div>
+                                    <div class="invalid-feedback">Please enter a valid price (minimum ₹0).</div>
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <label for="location" class="form-label">City/Location *</label>
+                                    <input type="text" name="listing[location]" value="<%= listing.location %>" class="form-control" required>
+                                    <div class="valid-feedback">Location looks good!</div>
+                                    <div class="invalid-feedback">Please provide the city or location.</div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="country" class="form-label">Country *</label>
+                                    <select name="listing[country]" class="form-select" required>
+                                        <option value="">Select Country</option>
+                                        <option value="India" <%= listing.country === 'India' ? 'selected' : '' %>>India</option>
+                                        <option value="United States" <%= listing.country === 'United States' ? 'selected' : '' %>>United States</option>
+                                        <option value="United Kingdom" <%= listing.country === 'United Kingdom' ? 'selected' : '' %>>United Kingdom</option>
+                                        <option value="Canada" <%= listing.country === 'Canada' ? 'selected' : '' %>>Canada</option>
+                                        <option value="Australia" <%= listing.country === 'Australia' ? 'selected' : '' %>>Australia</option>
+                                        <option value="France" <%= listing.country === 'France' ? 'selected' : '' %>>France</option>
+                                        <option value="Germany" <%= listing.country === 'Germany' ? 'selected' : '' %>>Germany</option>
+                                        <option value="Italy" <%= listing.country === 'Italy' ? 'selected' : '' %>>Italy</option>
+                                        <option value="Spain" <%= listing.country === 'Spain' ? 'selected' : '' %>>Spain</option>
+                                        <option value="Japan" <%= listing.country === 'Japan' ? 'selected' : '' %>>Japan</option>
+                                        <option value="Thailand" <%= listing.country === 'Thailand' ? 'selected' : '' %>>Thailand</option>
+                                        <option value="Singapore" <%= listing.country === 'Singapore' ? 'selected' : '' %>>Singapore</option>
+                                        <option value="Dubai" <%= listing.country === 'Dubai' ? 'selected' : '' %>>Dubai</option>
+                                        <option value="Other" <%= !['India', 'United States', 'United Kingdom', 'Canada', 'Australia', 'France', 'Germany', 'Italy', 'Spain', 'Japan', 'Thailand', 'Singapore', 'Dubai'].includes(listing.country) ? 'selected' : '' %>>Other</option>
+                                    </select>
+                                    <div class="valid-feedback">Country selected!</div>
+                                    <div class="invalid-feedback">Please select a country.</div>
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <label for="propertyType" class="form-label">Property Type *</label>
+                                    <select name="listing[propertyType]" class="form-select" required>
+                                        <option value="">Select Property Type</option>
+                                        <option value="Apartment" <%= listing.propertyType === 'Apartment' ? 'selected' : '' %>>Apartment</option>
+                                        <option value="House" <%= listing.propertyType === 'House' ? 'selected' : '' %>>House</option>
+                                        <option value="Villa" <%= listing.propertyType === 'Villa' ? 'selected' : '' %>>Villa</option>
+                                        <option value="Condo" <%= listing.propertyType === 'Condo' ? 'selected' : '' %>>Condo</option>
+                                        <option value="Cabin" <%= listing.propertyType === 'Cabin' ? 'selected' : '' %>>Cabin</option>
+                                        <option value="Loft" <%= listing.propertyType === 'Loft' ? 'selected' : '' %>>Loft</option>
+                                        <option value="Studio" <%= listing.propertyType === 'Studio' ? 'selected' : '' %>>Studio</option>
+                                        <option value="Other" <%= listing.propertyType === 'Other' ? 'selected' : '' %>>Other</option>
+                                    </select>
+                                    <div class="valid-feedback">Property type selected!</div>
+                                    <div class="invalid-feedback">Please select a property type.</div>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="maxGuests" class="form-label">Maximum Guests *</label>
+                                <input type="number" name="listing[maxGuests]" value="<%= listing.maxGuests || 2 %>" class="form-control" min="1" max="20" required>
+                                <div class="valid-feedback">Perfect!</div>
+                                <div class="invalid-feedback">Please enter the maximum number of guests (1-20).</div>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-warning btn-lg">
+                                <i class="fas fa-save"></i> Update Listing
+                            </button>
+                            <a href="/listings/<%= listing._id %>" class="btn btn-outline-secondary btn-lg">
+                                <i class="fas fa-eye"></i> View Listing
+                            </a>
+                            <a href="/listings" class="btn btn-outline-danger btn-lg">
+                                <i class="fas fa-times"></i> Cancel
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

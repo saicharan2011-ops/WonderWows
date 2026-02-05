@@ -1,0 +1,273 @@
+<% layout("/layouts/boilerplate") %>
+
+<!-- Breadcrumb -->
+<nav aria-label="breadcrumb" class="breadcrumb-nav">
+    <div class="container">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/">Home</a></li>
+            <li class="breadcrumb-item"><a href="/listings">All Listings</a></li>
+            <li class="breadcrumb-item active" aria-current="page"><%= listing.title %></li>
+        </ol>
+    </div>
+</nav>
+
+<!-- Listing Details Section -->
+<section class="listing-details-section">
+    <div class="container">
+        <div class="row">
+            <!-- Image Gallery -->
+            <div class="col-lg-8">
+                <div class="image-gallery">
+                    <div class="main-image">
+                        <img src="<%= listing.image.url %>" alt="<%= listing.title %>" class="img-fluid">
+                        <div class="image-overlay">
+                            <button class="btn btn-light btn-sm" onclick="openImageModal('<%= listing.image.url %>')">
+                                <i class="fas fa-expand"></i> View Full Size
+                            </button>
+                        </div>
+                    </div>
+                    <div class="image-thumbnails">
+                        <img src="<%= listing.image.url %>" alt="<%= listing.title %>" class="thumbnail active">
+                        <img src="<%= listing.image.url %>" alt="<%= listing.title %>" class="thumbnail">
+                        <img src="<%= listing.image.url %>" alt="<%= listing.title %>" class="thumbnail">
+                        <img src="<%= listing.image.url %>" alt="<%= listing.title %>" class="thumbnail">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Listing Info -->
+            <div class="col-lg-4">
+                <div class="listing-info-card">
+                    <div class="listing-header">
+                        <h1 class="listing-title"><%= listing.title %></h1>
+                        <div class="listing-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span><%= listing.location %>, <%= listing.country %></span>
+                        </div>
+                        <div class="listing-rating">
+                            <div class="stars">
+                                <% for(let i = 1; i <= 5; i++) { %>
+                                    <% if(i <= Math.floor(listing.averageRating)) { %>
+                                        <i class="fas fa-star"></i>
+                                    <% } else if(i === Math.ceil(listing.averageRating) && listing.averageRating % 1 !== 0) { %>
+                                        <i class="fas fa-star-half-alt"></i>
+                                    <% } else { %>
+                                        <i class="far fa-star"></i>
+                                    <% } %>
+                                <% } %>
+                            </div>
+                            <span class="rating-text">
+                                <%= listing.averageRating.toFixed(1) %> (<%= listing.totalReviews %> reviews)
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="price-section">
+                        <div class="price">
+                            <span class="currency">₹</span>
+                            <span class="amount"><%= listing.price.toLocaleString("en-IN") %></span>
+                            <span class="period">/ night</span>
+                        </div>
+                        <div class="price-details">
+                            <small>Includes all taxes and fees</small>
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button class="btn btn-primary btn-lg w-100 mb-3">
+                            <i class="fas fa-calendar-check"></i> Book Now
+                        </button>
+                        <a href="/listings/<%= listing._id %>/reviews/new" class="btn btn-outline-primary w-100 mb-3">
+                            <i class="fas fa-star"></i> Write a Review
+                        </a>
+                        <button class="btn btn-outline-primary w-100 mb-3">
+                            <i class="fas fa-heart"></i> Add to Wishlist
+                        </button>
+                        <div class="share-buttons">
+                            <span>Share:</span>
+                            <a href="#" class="btn btn-outline-secondary btn-sm">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="#" class="btn btn-outline-secondary btn-sm">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="#" class="btn btn-outline-secondary btn-sm">
+                                <i class="fab fa-whatsapp"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Description and Details -->
+        <div class="row mt-5">
+            <div class="col-lg-8">
+                <div class="listing-content">
+                    <div class="content-section">
+                        <h3>About this place</h3>
+                        <p class="description"><%= listing.description %></p>
+                    </div>
+
+                    <div class="content-section">
+                        <h3>Amenities</h3>
+                        <div class="amenities-grid">
+                            <div class="amenity-item">
+                                <i class="fas fa-wifi"></i>
+                                <span>Free WiFi</span>
+                            </div>
+                            <div class="amenity-item">
+                                <i class="fas fa-car"></i>
+                                <span>Free Parking</span>
+                            </div>
+                            <div class="amenity-item">
+                                <i class="fas fa-swimming-pool"></i>
+                                <span>Pool</span>
+                            </div>
+                            <div class="amenity-item">
+                                <i class="fas fa-utensils"></i>
+                                <span>Kitchen</span>
+                            </div>
+                            <div class="amenity-item">
+                                <i class="fas fa-tv"></i>
+                                <span>TV</span>
+                            </div>
+                            <div class="amenity-item">
+                                <i class="fas fa-snowflake"></i>
+                                <span>Air Conditioning</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="content-section">
+                        <h3>Location</h3>
+                        <div class="location-info">
+                            <p><strong>Address:</strong> <%= listing.location %>, <%= listing.country %></p>
+                            <div class="map-placeholder">
+                                <i class="fas fa-map-marked-alt"></i>
+                                <span>Interactive map will be displayed here</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="content-section">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h3>Reviews</h3>
+                            <a href="/listings/<%= listing._id %>/reviews" class="btn btn-outline-primary">
+                                View All Reviews (<%= listing.totalReviews %>)
+                            </a>
+                        </div>
+                        
+                        <% if(listing.reviews && listing.reviews.length > 0) { %>
+                            <div class="reviews-preview">
+                                <% listing.reviews.slice(0, 3).forEach(review => { %>
+                                    <div class="review-item">
+                                        <div class="review-header">
+                                            <div class="reviewer-info">
+                                                <div class="reviewer-avatar">
+                                                    <i class="fas fa-user"></i>
+                                                </div>
+                                                <div class="reviewer-details">
+                                                    <h5><%= review.author %></h5>
+                                                    <div class="review-rating">
+                                                        <% for(let i = 1; i <= 5; i++) { %>
+                                                            <% if(i <= review.rating) { %>
+                                                                <i class="fas fa-star"></i>
+                                                            <% } else { %>
+                                                                <i class="far fa-star"></i>
+                                                            <% } %>
+                                                        <% } %>
+                                                    </div>
+                                                    <div class="review-date"><%= review.getFormattedDate() %></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="review-content">
+                                            <p><%= review.comment.length > 150 ? review.comment.substring(0, 150) + '...' : review.comment %></p>
+                                        </div>
+                                    </div>
+                                <% }) %>
+                            </div>
+                        <% } else { %>
+                            <div class="no-reviews">
+                                <div class="text-center py-4">
+                                    <i class="fas fa-comments fa-2x mb-3 text-muted"></i>
+                                    <h5>No reviews yet</h5>
+                                    <p>Be the first to share your experience!</p>
+                                    <a href="/listings/<%= listing._id %>/reviews/new" class="btn btn-primary">
+                                        <i class="fas fa-plus"></i> Write the First Review
+                                    </a>
+                                </div>
+                            </div>
+                        <% } %>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="sidebar-content">
+                    <div class="contact-card">
+                        <h4>Contact Host</h4>
+                        <p>Have questions about this listing?</p>
+                        <button class="btn btn-outline-primary w-100">
+                            <i class="fas fa-envelope"></i> Contact Host
+                        </button>
+                    </div>
+
+                    <div class="safety-card">
+                        <h4>Property Details</h4>
+                        <div class="property-details">
+                            <p><strong>Type:</strong> <%= listing.propertyType %></p>
+                            <p><strong>Max Guests:</strong> <%= listing.maxGuests %></p>
+                            <p><strong>Location:</strong> <%= listing.location %>, <%= listing.country %></p>
+                            <p><strong>Price:</strong> ₹<%= listing.price.toLocaleString("en-IN") %>/night</p>
+                        </div>
+                    </div>
+
+                    <div class="safety-card">
+                        <h4>Safety & Security</h4>
+                        <ul>
+                            <li><i class="fas fa-check-circle"></i> Secure booking process</li>
+                            <li><i class="fas fa-check-circle"></i> 24/7 customer support</li>
+                            <li><i class="fas fa-check-circle"></i> Verified property</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Actions -->
+        <div class="row mt-5">
+            <div class="col-12">
+                <div class="admin-actions">
+                    <h4>Admin Actions</h4>
+                    <div class="action-buttons">
+                        <a href="/listings/<%= listing._id %>/edit" class="btn btn-warning">
+                            <i class="fas fa-edit"></i> Edit Listing
+                        </a>
+                        <form action="/listings/<%= listing._id %>?_method=DELETE" method="POST" class="d-inline">
+                            <button type="submit" class="btn btn-danger" onclick="return confirm('Are you sure you want to delete this listing?')">
+                                <i class="fas fa-trash"></i> Delete Listing
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Image Modal -->
+<div class="modal fade" id="imageModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Property Image</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body text-center">
+                <img id="modalImage" src="" alt="" class="img-fluid">
+        </div>
+        </div>
+</div>
+</div>

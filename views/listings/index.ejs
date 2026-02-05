@@ -1,0 +1,133 @@
+<% layout("/layouts/boilerplate") %>
+
+<!-- Search and Filter Section -->
+<section class="search-filter-section">
+    <div class="container">
+        <div class="search-header">
+            <h2>Discover Amazing Places</h2>
+            <p>Find your perfect getaway from our collection of unique accommodations</p>
+        </div>
+        
+        <div class="search-filters">
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-3">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchInput" placeholder="Search by title, location, or country..." class="form-control">
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-3">
+                    <select id="countryFilter" class="form-select">
+                        <option value="">All Countries</option>
+                        <option value="United States">United States</option>
+                        <option value="Italy">Italy</option>
+                        <option value="Mexico">Mexico</option>
+                        <option value="Switzerland">Switzerland</option>
+                        <option value="Tanzania">Tanzania</option>
+                        <option value="Netherlands">Netherlands</option>
+                        <option value="Fiji">Fiji</option>
+                        <option value="United Kingdom">United Kingdom</option>
+                        <option value="Japan">Japan</option>
+                        <option value="Canada">Canada</option>
+                        <option value="Thailand">Thailand</option>
+                        <option value="United Arab Emirates">United Arab Emirates</option>
+                        <option value="Greece">Greece</option>
+                        <option value="Costa Rica">Costa Rica</option>
+                        <option value="Indonesia">Indonesia</option>
+                        <option value="Maldives">Maldives</option>
+                    </select>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-3">
+                    <select id="priceFilter" class="form-select">
+                        <option value="">All Prices</option>
+                        <option value="0-1000">Under ₹1,000</option>
+                        <option value="1000-2000">₹1,000 - ₹2,000</option>
+                        <option value="2000-3000">₹2,000 - ₹3,000</option>
+                        <option value="3000-5000">₹3,000 - ₹5,000</option>
+                        <option value="5000+">Above ₹5,000</option>
+                    </select>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-3">
+                    <button id="clearFilters" class="btn btn-outline-secondary w-100">Clear</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="results-info">
+            <span id="resultsCount"><%= allListings.length %> listings found</span>
+            <div class="sort-options">
+                <label for="sortBy">Sort by:</label>
+                <select id="sortBy" class="form-select">
+                    <option value="title">Title A-Z</option>
+                    <option value="price-low">Price: Low to High</option>
+                    <option value="price-high">Price: High to Low</option>
+                    <option value="location">Location A-Z</option>
+                </select>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Listings Grid -->
+<section class="listings-section">
+    <div class="container">
+        <div id="listingsContainer" class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-1">
+            <% for(let listing of allListings) { %>
+                <div class="col mb-4 listing-item" 
+                     data-title="<%= listing.title.toLowerCase() %>"
+                     data-location="<%= listing.location.toLowerCase() %>"
+                     data-country="<%= listing.country %>"
+                     data-price="<%= listing.price %>">
+                    <a href="/listings/<%= listing._id %>" class="listing-link">
+                        <div class="card">
+                            <div class="card-image-container">
+                                <img src="<%= listing.image.url %>" class="card-img-top" alt="<%= listing.title %>">
+                                <div class="card-overlay">
+                                    <div class="overlay-content">
+                                        <i class="fas fa-heart"></i>
+                                        <span class="price-tag">₹<%= (Number(listing.price) || 0).toLocaleString("en-IN") %></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <h5 class="card-title"><%= listing.title %></h5>
+                                <p class="card-location">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <%= listing.location %>, <%= listing.country %>
+                                </p>
+                                <p class="card-description"><%= listing.description.substring(0, 100) %>...</p>
+                                <div class="card-rating">
+                                    <div class="stars">
+                                        <% for(let i = 1; i <= 5; i++) { %>
+                                            <% if(i <= Math.floor(listing.averageRating)) { %>
+                                                <i class="fas fa-star"></i>
+                                            <% } else if(i === Math.ceil(listing.averageRating) && listing.averageRating % 1 !== 0) { %>
+                                                <i class="fas fa-star-half-alt"></i>
+                                            <% } else { %>
+                                                <i class="far fa-star"></i>
+                                            <% } %>
+                                        <% } %>
+                                    </div>
+                                    <span class="rating-text">
+                                        <%= listing.averageRating > 0 ? listing.averageRating.toFixed(1) : 'No rating' %> 
+                                        (<%= listing.totalReviews %> reviews)
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            <% } %>
+        </div>
+        
+        <div id="noResults" class="no-results" style="display: none;">
+            <div class="text-center">
+                <i class="fas fa-search fa-3x mb-3"></i>
+                <h3>No listings found</h3>
+                <p>Try adjusting your search criteria or filters</p>
+                <button id="resetSearch" class="btn btn-primary">Reset Search</button>
+            </div>
+        </div>
+    </div>
+</section>
+

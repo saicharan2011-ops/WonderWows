@@ -1,0 +1,140 @@
+<% layout("/layouts/boilerplate") %>
+
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="hero-content">
+        <h1 class="hero-title">Discover Amazing Places</h1>
+        <p class="hero-subtitle">Find your perfect getaway with WanderWows</p>
+        <div class="hero-search">
+            <div class="search-container">
+                <input type="text" placeholder="Where do you want to go?" class="search-input">
+                <button class="search-btn">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+        </div>
+        <div class="hero-stats">
+            <div class="stat">
+                <h3>1000+</h3>
+                <p>Amazing Places</p>
+            </div>
+            <div class="stat">
+                <h3>50+</h3>
+                <p>Countries</p>
+            </div>
+            <div class="stat">
+                <h3>10K+</h3>
+                <p>Happy Travelers</p>
+            </div>
+        </div>
+    </div>
+    <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1926&q=80" alt="Travel Destination">
+    </div>
+</section>
+
+<!-- Featured Listings Section -->
+<section class="featured-section">
+    <div class="container">
+        <div class="section-header">
+            <h2>Featured Destinations</h2>
+            <p>Discover our most popular and highly-rated places</p>
+        </div>
+        <div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-1">
+            <% for(let listing of featuredListings) { %>
+                <div class="col mb-4">
+                    <a href="/listings/<%= listing._id %>" class="listing-link">
+                        <div class="card featured-card">
+                            <div class="card-image-container">
+                                <img src="<%= listing.image.url %>" class="card-img-top" alt="<%= listing.title %>">
+                                <div class="card-overlay">
+                                    <div class="overlay-content">
+                                        <i class="fas fa-heart"></i>
+                                        <span class="price-tag">₹<%= (Number(listing.price) || 0).toLocaleString("en-IN") %></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <h5 class="card-title"><%= listing.title %></h5>
+                                <p class="card-location">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <%= listing.location %>, <%= listing.country %>
+                                </p>
+                                <p class="card-description"><%= listing.description.substring(0, 100) %>...</p>
+                                <div class="card-rating">
+                                    <div class="stars">
+                                        <% for(let i = 1; i <= 5; i++) { %>
+                                            <% if(i <= Math.floor(listing.averageRating)) { %>
+                                                <i class="fas fa-star"></i>
+                                            <% } else if(i === Math.ceil(listing.averageRating) && listing.averageRating % 1 !== 0) { %>
+                                                <i class="fas fa-star-half-alt"></i>
+                                            <% } else { %>
+                                                <i class="far fa-star"></i>
+                                            <% } %>
+                                        <% } %>
+                                    </div>
+                                    <span class="rating-text">
+                                        <%= listing.averageRating > 0 ? listing.averageRating.toFixed(1) : 'No rating' %> 
+                                        (<%= listing.totalReviews %> reviews)
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            <% } %>
+        </div>
+        <div class="text-center mt-5">
+            <a href="/listings" class="btn btn-primary btn-lg">View All Listings</a>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="features-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h4>Secure Booking</h4>
+                    <p>Your safety and security are our top priorities. All bookings are protected with industry-standard encryption.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h4>24/7 Support</h4>
+                    <p>Our dedicated support team is available around the clock to help you with any questions or concerns.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h4>Verified Reviews</h4>
+                    <p>Read authentic reviews from verified guests to make informed decisions about your stay.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Newsletter Section -->
+<section class="newsletter-section">
+    <div class="container">
+        <div class="newsletter-content">
+            <h3>Stay Updated</h3>
+            <p>Get the latest travel deals and destination recommendations delivered to your inbox.</p>
+            <div class="newsletter-form">
+                <input type="email" placeholder="Enter your email address" class="newsletter-input">
+                <button class="newsletter-btn">Subscribe</button>
+            </div>
+        </div>
+    </div>
+</section>

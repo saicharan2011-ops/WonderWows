@@ -1,0 +1,140 @@
+<% layout("/layouts/boilerplate") %>
+
+<!-- Breadcrumb -->
+<nav aria-label="breadcrumb" class="breadcrumb-nav">
+    <div class="container">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/">Home</a></li>
+            <li class="breadcrumb-item"><a href="/listings">All Listings</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Create New Listing</li>
+        </ol>
+    </div>
+</nav>
+
+<!-- Create Listing Section -->
+<section class="create-listing-section">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="form-container">
+                    <div class="form-header">
+                        <h2><i class="fas fa-plus-circle"></i> Create New Listing</h2>
+                        <p>Share your amazing place with travelers around the world</p>
+                    </div>
+
+                    <form method="post" action="/listings/" novalidate class="needs-validation listing-form">
+                        <div class="form-section">
+                            <h4><i class="fas fa-info-circle"></i> Basic Information</h4>
+                            <div class="row">
+                                <div class="col-md-12 mb-3">
+                                    <label for="title" class="form-label">Property Title *</label>
+                                    <input id="title" name="listing[title]" placeholder="e.g., Cozy Beachfront Cottage with Ocean Views" class="form-control" type="text" required>
+                                    <div class="valid-feedback">Perfect title!</div>
+                                    <div class="invalid-feedback">Please provide an attractive title for your property.</div>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="description" class="form-label">Description *</label>
+                                <textarea id="description" name="listing[description]" placeholder="Describe your property, its unique features, and what makes it special..." class="form-control" rows="4" required></textarea>
+                                <div class="valid-feedback">Great description!</div>
+                                <div class="invalid-feedback">Please provide a detailed description of your property.</div>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h4><i class="fas fa-image"></i> Property Images</h4>
+                            <div class="mb-3">
+                                <label for="image" class="form-label">Image URL</label>
+                                <input id="image" name="listing[image][url]" placeholder="https://example.com/your-image.jpg" class="form-control" type="url">
+                                <div class="form-text">Add a high-quality image URL to showcase your property. You can use Unsplash, Pexels, or upload to any image hosting service.</div>
+                                <div class="valid-feedback">Image URL looks good!</div>
+                                <div class="invalid-feedback">Please enter a valid image URL.</div>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h4><i class="fas fa-dollar-sign"></i> Pricing & Location</h4>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="price" class="form-label">Price per Night (₹) *</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text">₹</span>
+                                        <input id="price" name="listing[price]" placeholder="1500" class="form-control" type="number" min="0" step="1" required>
+                                    </div>
+                                    <div class="valid-feedback">Good pricing!</div>
+                                    <div class="invalid-feedback">Please enter a valid price (minimum ₹0).</div>
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <label for="location" class="form-label">City/Location *</label>
+                                    <input id="location" name="listing[location]" placeholder="e.g., Malibu, Goa, Paris" class="form-control" type="text" required>
+                                    <div class="valid-feedback">Location looks good!</div>
+                                    <div class="invalid-feedback">Please provide the city or location.</div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="country" class="form-label">Country *</label>
+                                    <select id="country" name="listing[country]" class="form-select" required>
+                                        <option value="">Select Country</option>
+                                        <option value="India">India</option>
+                                        <option value="United States">United States</option>
+                                        <option value="United Kingdom">United Kingdom</option>
+                                        <option value="Canada">Canada</option>
+                                        <option value="Australia">Australia</option>
+                                        <option value="France">France</option>
+                                        <option value="Germany">Germany</option>
+                                        <option value="Italy">Italy</option>
+                                        <option value="Spain">Spain</option>
+                                        <option value="Japan">Japan</option>
+                                        <option value="Thailand">Thailand</option>
+                                        <option value="Singapore">Singapore</option>
+                                        <option value="Dubai">Dubai</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                    <div class="valid-feedback">Country selected!</div>
+                                    <div class="invalid-feedback">Please select a country.</div>
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <label for="propertyType" class="form-label">Property Type *</label>
+                                    <select id="propertyType" name="listing[propertyType]" class="form-select" required>
+                                        <option value="">Select Property Type</option>
+                                        <option value="Apartment">Apartment</option>
+                                        <option value="House">House</option>
+                                        <option value="Villa">Villa</option>
+                                        <option value="Condo">Condo</option>
+                                        <option value="Cabin">Cabin</option>
+                                        <option value="Loft">Loft</option>
+                                        <option value="Studio">Studio</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                    <div class="valid-feedback">Property type selected!</div>
+                                    <div class="invalid-feedback">Please select a property type.</div>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="maxGuests" class="form-label">Maximum Guests *</label>
+                                <input id="maxGuests" name="listing[maxGuests]" placeholder="2" class="form-control" type="number" min="1" max="20" required>
+                                <div class="valid-feedback">Perfect!</div>
+                                <div class="invalid-feedback">Please enter the maximum number of guests (1-20).</div>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="fas fa-plus"></i> Create Listing
+                            </button>
+                            <a href="/listings" class="btn btn-outline-secondary btn-lg">
+                                <i class="fas fa-times"></i> Cancel
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

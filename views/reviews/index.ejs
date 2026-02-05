@@ -1,0 +1,170 @@
+<% layout("/layouts/boilerplate") %>
+
+<!-- Breadcrumb -->
+<nav aria-label="breadcrumb" class="breadcrumb-nav">
+    <div class="container">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/">Home</a></li>
+            <li class="breadcrumb-item"><a href="/listings">All Listings</a></li>
+            <li class="breadcrumb-item"><a href="/listings/<%= listing._id %>"><%= listing.title %></a></li>
+            <li class="breadcrumb-item active" aria-current="page">Reviews</li>
+        </ol>
+    </div>
+</nav>
+
+<!-- Reviews Section -->
+<section class="reviews-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8">
+                <!-- Reviews Header -->
+                <div class="reviews-header">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h2><i class="fas fa-star"></i> Reviews for <%= listing.title %></h2>
+                        <a href="/listings/<%= listing._id %>/reviews/new" class="btn btn-primary">
+                            <i class="fas fa-plus"></i> Write a Review
+                        </a>
+                    </div>
+                    
+                    <!-- Rating Summary -->
+                    <div class="rating-summary">
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="overall-rating">
+                                    <div class="rating-number"><%= listing.averageRating.toFixed(1) %></div>
+                                    <div class="rating-stars">
+                                        <% for(let i = 1; i <= 5; i++) { %>
+                                            <% if(i <= Math.floor(listing.averageRating)) { %>
+                                                <i class="fas fa-star"></i>
+                                            <% } else if(i === Math.ceil(listing.averageRating) && listing.averageRating % 1 !== 0) { %>
+                                                <i class="fas fa-star-half-alt"></i>
+                                            <% } else { %>
+                                                <i class="far fa-star"></i>
+                                            <% } %>
+                                        <% } %>
+                                    </div>
+                                    <div class="rating-count">Based on <%= listing.totalReviews %> reviews</div>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="rating-breakdown">
+                                    <% 
+                                    const ratingDistribution = {
+                                        5: Math.floor(listing.totalReviews * 0.6),
+                                        4: Math.floor(listing.totalReviews * 0.25),
+                                        3: Math.floor(listing.totalReviews * 0.1),
+                                        2: Math.floor(listing.totalReviews * 0.03),
+                                        1: Math.floor(listing.totalReviews * 0.02)
+                                    };
+                                    %>
+                                    <% for(let rating = 5; rating >= 1; rating--) { %>
+                                        <div class="rating-bar">
+                                            <span class="rating-label"><%= rating %> star</span>
+                                            <div class="progress">
+                                                <div class="progress-bar" style="width: <%= (ratingDistribution[rating] / listing.totalReviews) * 100 %>%"></div>
+                                            </div>
+                                            <span class="rating-count"><%= ratingDistribution[rating] %></span>
+                                        </div>
+                                    <% } %>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reviews List -->
+                <div class="reviews-list">
+                    <% if(listing.reviews && listing.reviews.length > 0) { %>
+                        <% listing.reviews.forEach(review => { %>
+                            <div class="review-card">
+                                <div class="review-header">
+                                    <div class="reviewer-info">
+                                        <div class="reviewer-avatar">
+                                            <i class="fas fa-user"></i>
+                                        </div>
+                                        <div class="reviewer-details">
+                                            <h5><%= review.author %></h5>
+                                            <div class="review-rating">
+                                                <% for(let i = 1; i <= 5; i++) { %>
+                                                    <% if(i <= review.rating) { %>
+                                                        <i class="fas fa-star"></i>
+                                                    <% } else { %>
+                                                        <i class="far fa-star"></i>
+                                                    <% } %>
+                                                <% } %>
+                                            </div>
+                                            <div class="review-date"><%= review.getFormattedDate() %></div>
+                                        </div>
+                                    </div>
+                                    <div class="review-actions">
+                                        <button class="btn btn-sm btn-outline-primary helpful-btn" data-review-id="<%= review._id %>">
+                                            <i class="fas fa-thumbs-up"></i> Helpful (<span class="helpful-count"><%= review.helpful %></span>)
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="review-content">
+                                    <p><%= review.comment %></p>
+                                </div>
+                                <div class="review-footer">
+                                    <div class="review-verified">
+                                        <% if(review.verified) { %>
+                                            <i class="fas fa-check-circle text-success"></i> Verified Review
+                                        <% } %>
+                                    </div>
+                                    <div class="review-actions-links">
+                                        <a href="/reviews/<%= review._id %>/edit" class="btn btn-sm btn-outline-secondary">Edit</a>
+                                        <form action="/reviews/<%= review._id %>?_method=DELETE" method="POST" class="d-inline">
+                                            <button type="submit" class="btn btn-sm btn-outline-danger" onclick="return confirm('Are you sure you want to delete this review?')">Delete</button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        <% }) %>
+                    <% } else { %>
+                        <div class="no-reviews">
+                            <div class="text-center py-5">
+                                <i class="fas fa-comments fa-3x mb-3 text-muted"></i>
+                                <h4>No reviews yet</h4>
+                                <p>Be the first to share your experience!</p>
+                                <a href="/listings/<%= listing._id %>/reviews/new" class="btn btn-primary">
+                                    <i class="fas fa-plus"></i> Write the First Review
+                                </a>
+                            </div>
+                        </div>
+                    <% } %>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="col-lg-4">
+                <div class="reviews-sidebar">
+                    <div class="sidebar-card">
+                        <h4>Review Guidelines</h4>
+                        <ul>
+                            <li><i class="fas fa-check"></i> Be honest and fair</li>
+                            <li><i class="fas fa-check"></i> Focus on your experience</li>
+                            <li><i class="fas fa-check"></i> Be respectful to others</li>
+                            <li><i class="fas fa-check"></i> Avoid personal information</li>
+                        </ul>
+                    </div>
+
+                    <div class="sidebar-card">
+                        <h4>Property Details</h4>
+                        <div class="property-info">
+                            <p><strong>Location:</strong> <%= listing.location %>, <%= listing.country %></p>
+                            <p><strong>Price:</strong> ₹<%= listing.price.toLocaleString("en-IN") %>/night</p>
+                            <p><strong>Property Type:</strong> <%= listing.propertyType %></p>
+                            <p><strong>Max Guests:</strong> <%= listing.maxGuests %></p>
+                        </div>
+                    </div>
+
+                    <div class="sidebar-card">
+                        <a href="/listings/<%= listing._id %>" class="btn btn-outline-primary w-100">
+                            <i class="fas fa-arrow-left"></i> Back to Property
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
